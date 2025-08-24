@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Dream City Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🏙️ Dream City Predictor</h1>
+        <p class="tagline">Rate each trait from 1 to 10.</p>
+        <form method="POST" action="/predict" class="form">
+            {% for field,label in [("budget","Budget Preference"),("tech","Tech Affinity"),("social","Social Life"),
+                                   ("nature","Nature Love"),("workaholic","Workaholic Level"),
+                                   ("food","Food Preference"),("travel","Travel Passion")] %}
+                <label for="{{field}}">{{label}} (1-10):</label>
+                <input type="number" id="{{field}}" name="{{field}}" min="1" max="10" required />
+            {% endfor %}
+            <button type="submit">Predict</button>
+        </form>
+        {% if result %}
+            <div class="result">
+                <h2>{{ result }}</h2>
+            </div>
+        {% endif %}
+        <footer>Built with ❤️ Flask + scikit-learn</footer>
+    </div>
+</body>
+</html>
